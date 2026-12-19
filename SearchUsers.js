@@ -37,7 +37,7 @@ Usage:
         DEPROVISIONED: 'Deactivated'
     };
     const form = $('<form><select id=attr>' + Object.keys(props).sort().map(k => `<option>${k}`).join('') + '</select> ' +
-       'Contains <input class=search style="width: 250px" placeholder="Search"> ' + 
+       'Contains <input class=search,w250 placeholder="Search"> ' + 
        'Status <select id=searchStatus>' + Object.entries(statuses).map(([k, v]) => `<option value='${k}'>${v}`).join('') + '</select> ' +
        '<button type=submit>Search</button></form><br>' + 
        '<div class=results></div>').appendTo(popup);
@@ -96,10 +96,14 @@ Usage:
         return `<a href="${url}" target=_blank>${text}</a>`;
     }
     function createPopup(title) {
-        const popup = $(`<div style='position: absolute; z-index: 1000; top: 0px; max-height: calc(100% - 28px); max-width: calc(100% - 28px); padding: 8px; margin: 4px; ` +
-                `overflow: auto; background-color: white; border: 1px solid #ddd;'>` +
-            `${title}<div style='display: block; float: right;'><a href='https://github.com/gabrielsroka/gabrielsroka.github.io/blob/master/SearchUsers.js' target='_blank' rel='noopener' style='padding: 4px'>?</a> ` + 
-            `<a class=close style='cursor: pointer; padding: 4px'>X</a></div><br><br></div>`).appendTo(document.body);
+        const s = document.createElement('style');
+        s.textContent = `.w250 {width: 250px} .popup {position: absolute; z-index: 1000; top: 0px; max-height: calc(100% - 28px); max-width: calc(100% - 28px); padding: 8px; margin: 4px; ` +
+                `overflow: auto; background-color: white; border: 1px solid #ddd;} .right {display: block; float: right;} .close {cursor: pointer; padding: 4px} .link {padding: 4px}`;
+        s.nonce = document.querySelector('script[nonce]').nonce;
+        document.head.appendChild(s);
+        const popup = $(`<div class=popup>` +
+            `${title}<div class=right><a href='https://github.com/gabrielsroka/gabrielsroka.github.io/blob/master/SearchUsers.js' target='_blank' rel='noopener' class=link>?</a> ` + 
+            `<a class=close>X</a></div><br><br></div>`).appendTo(document.body);
         popup.find('a.close').click(() => popup.remove());
         return $('<div></div>').appendTo(popup);
     }

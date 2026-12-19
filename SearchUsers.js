@@ -75,7 +75,7 @@ Usage:
         const re = new RegExp(form.find('input.search').val(), 'i');
         const pre = (p, ...ds) => p + ds.join(p);
         const found = users
-            .filter(u => re.test(u.profile[attr.value]))
+            .filter(u => re.test(u.profile[attr.value] ?? ''))
             .sort((u1, u2) => u1.displayName.localeCompare(u2.displayName))
             .sort(sortFn)
             .map(u => '<tr>' + pre('<td>', link('/admin/user/profile/view/' + u.id, u.displayName), u.profile.login, u.profile.email, statuses[u.status], u.profile[attr.value]));

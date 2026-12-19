@@ -37,7 +37,7 @@ Usage:
         DEPROVISIONED: 'Deactivated'
     };
     const form = $('<form><select id=attr>' + Object.keys(props).sort().map(k => `<option>${k}`).join('') + '</select> ' +
-       'Contains <input class=search,w250 placeholder="Search"> ' + 
+       'Contains <input class=search placeholder="Search"> ' + 
        'Status <select id=searchStatus>' + Object.entries(statuses).map(([k, v]) => `<option value='${k}'>${v}`).join('') + '</select> ' +
        '<button type=submit>Search</button></form><br>' + 
        '<div class=results></div>').appendTo(popup);
@@ -97,7 +97,7 @@ Usage:
     }
     function createPopup(title) {
         const s = document.createElement('style');
-        s.textContent = `.w250 {width: 250px} .popup {position: absolute; z-index: 1000; top: 0px; max-height: calc(100% - 28px); max-width: calc(100% - 28px); padding: 8px; margin: 4px; ` +
+        s.textContent = `.search {width: 250px} .popup {position: absolute; z-index: 1000; top: 0px; max-height: calc(100% - 28px); max-width: calc(100% - 28px); padding: 8px; margin: 4px; ` +
                 `overflow: auto; background-color: white; border: 1px solid #ddd;} .right {display: block; float: right;} .close {cursor: pointer; padding: 4px} .link {padding: 4px}`;
         s.nonce = document.querySelector('script[nonce]').nonce;
         document.head.appendChild(s);
